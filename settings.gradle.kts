@@ -12,7 +12,7 @@ pluginManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "0.9.0"
-    id("dev.prism.settings") version "0.6.0"
+    id("dev.prism.settings") version "0.7.1"
 }
 
 rootProject.name = "BaguetteLib"
@@ -49,6 +49,12 @@ prism {
     }
 
     version("26.3") {
+        common()
+        fabric()
+        neoforge()
+    }
+
+    version("26.4") {
         common()
         fabric()
         neoforge()

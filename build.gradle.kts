@@ -205,8 +205,40 @@ prism {
         }
     }
 
+    version("26.4") {
+        common {}
+        fabric {
+            loaderVersion = "0.20.1"
+            fabricApi("0.169.4+26.4")
+            dependencies {
+                modCompileOnly("curse.maven:modmenu-308702:10155875")
+                modRuntimeOnly("curse.maven:modmenu-308702:10155875")
+                modCompileOnlyApi("dev.isxander:yet-another-config-lib:3.9.12+26.4-fabric")
+                modRuntimeOnly("dev.isxander:yet-another-config-lib:3.9.12+26.4-fabric")
+            }
+
+            publishingDependencies {
+                optional("yacl")
+                optional("modmenu")
+            }
+        }
+        neoforge {
+            loaderVersion = "26.4.0.31-beta"
+            loaderVersionRange = "[4,)"
+            dependencies {
+                implementation("curse.maven:curios-309927:10292084")
+                modCompileOnlyApi("dev.isxander:yet-another-config-lib:3.9.12+26.4-neoforge")
+                modRuntimeOnly("dev.isxander:yet-another-config-lib:3.9.12+26.4-neoforge")
+            }
+
+            publishingDependencies {
+                optional("yacl")
+            }
+        }
+    }
+
     publishing {
-        changelog = "added curios support for 26.3"
+        changelog = "port to 26.4"
         type = STABLE
 
         curseforge {
