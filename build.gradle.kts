@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.leclowndu93150.baguettelib"
-version = "2.0.7"
+version = "2.0.8"
 
 prism {
     metadata {
@@ -194,7 +194,7 @@ prism {
             loaderVersion = "26.3.0.8-beta"
             loaderVersionRange = "[4,)"
             dependencies {
-                //implementation("curse.maven:curios-309927:8478313")
+                implementation("curse.maven:curios-309927:9127186")
                 modCompileOnlyApi("dev.isxander:yet-another-config-lib:3.9.7+26.3-neoforge")
                 modRuntimeOnly("dev.isxander:yet-another-config-lib:3.9.7+26.3-neoforge")
             }
@@ -206,7 +206,7 @@ prism {
     }
 
     publishing {
-        changelog = "port to 26.3"
+        changelog = "added curios support for 26.3"
         type = STABLE
 
         curseforge {
