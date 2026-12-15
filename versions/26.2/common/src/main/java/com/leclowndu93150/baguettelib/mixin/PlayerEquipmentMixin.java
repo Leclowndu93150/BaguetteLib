@@ -25,13 +25,16 @@ public class PlayerEquipmentMixin {
             return;
         }
 
+        int slotIndex = getSlotIndex(slot);
+        if (slotIndex == -1) {
+            return;
+        }
+
         ItemStack oldStack = self.getItemBySlot(slot);
 
         if (ItemStack.matches(oldStack, stack)) {
             return;
         }
-
-        int slotIndex = getSlotIndex(slot);
 
         if (slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
             var event = new InventoryUpdateEvent.Armor(self, slot, slotIndex, oldStack, stack);
@@ -53,14 +56,19 @@ public class PlayerEquipmentMixin {
 
     @Unique
     private static int getSlotIndex(EquipmentSlot slot) {
-        return switch (slot) {
-            case MAINHAND -> 0;
-            case OFFHAND -> 40;
-            case FEET -> 36;
-            case LEGS -> 37;
-            case CHEST -> 38;
-            case HEAD -> 39;
-            default -> -1;
-        };
+        if (slot == EquipmentSlot.MAINHAND) {
+            return 0;
+        } else if (slot == EquipmentSlot.OFFHAND) {
+            return 40;
+        } else if (slot == EquipmentSlot.FEET) {
+            return 36;
+        } else if (slot == EquipmentSlot.LEGS) {
+            return 37;
+        } else if (slot == EquipmentSlot.CHEST) {
+            return 38;
+        } else if (slot == EquipmentSlot.HEAD) {
+            return 39;
+        }
+        return -1;
     }
 }
