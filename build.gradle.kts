@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.leclowndu93150.baguettelib"
-version = "2.0.8"
+version = "2.0.9"
 
 prism {
     metadata {
@@ -206,6 +206,8 @@ prism {
     }
 
     version("26.4") {
+        minecraftVersions("26.4", "26.4.1")
+        changelog = "Fixed a crash when a mod sets a non-player equipment slot (body, saddle or a modded slot) on a player. Now also marked compatible with 26.4.1."
         common {}
         fabric {
             loaderVersion = "0.20.1"
@@ -238,7 +240,7 @@ prism {
     }
 
     publishing {
-        changelog = "port to 26.4"
+        changelog = "Fixed a crash when a mod sets a non-player equipment slot (body, saddle or a modded slot) on a player."
         type = STABLE
 
         curseforge {
